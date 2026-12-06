@@ -38,13 +38,13 @@ for (const permission of [
   "android.permission.READ_EXTERNAL_STORAGE"
 ]) removeSelfClosing("uses-permission", "android:name", permission);
 
-removeBlock("provider", "android:name", "rikka.shizuku.ShizukuProvider");
+removeSelfClosing("provider", "android:name", "rikka.shizuku.ShizukuProvider");
 removeBlock("service", "android:name", ".shizuku.DeviceShellUserService");
 removeBlock("service", "android:name", ".OverlayBallService");
 removeBlock("service", "android:name", ".virtualscreen.VirtualScreenService");
 removeBlock("service", "android:name", ".accessibility.DeepSeekAccessibilityService");
 removeBlock("receiver", "android:name", ".BootRecoveryReceiver");
-removeBlock("activity", "android:name", ".virtualscreen.VirtualScreenActivity");
+removeSelfClosing("activity", "android:name", ".virtualscreen.VirtualScreenActivity");
 
 // Remove only Shizuku discovery entries. Browser VIEW queries remain for normal link handling.
 removeSelfClosing("package", "android:name", "moe.shizuku.privileged.api");
