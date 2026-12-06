@@ -49,3 +49,41 @@ The referenced upstream project documents Android 8.0+ and ARM64 (`arm64-v8a`) o
 ## Status
 
 The repository contains project documentation, and the source-validation workflow is being added. No branded APK is available yet. A successful web validation is not an APK build or a real-device test.
+
+## Verified upstream CI pipeline (pinned revision)
+
+The pinned upstream revision contains a complete Android workflow at
+`.github/workflows/android-build.yml`. Inspection confirms that the APK job
+depends on three parallel jobs:
+
+- **Fast checks:** web build, Chromium 74 compatibility checks, unit tests,
+  lint, plugin/runtime smoke tests, dependency audits, and runtime packaging
+  self-checks.
+- **PRoot toolchain:** builds both `libdsh_proot.so` and
+  `libdsh_proot_loader.so` from the pinned Operit2 toolchain and uploads the
+  corresponding source archive.
+- **ARM64 rootfs:** prepares the Linux ARM64 runtime, compiles the native
+  `node-pty` module, smoke-tests the real runtime, verifies pinned Ubuntu,
+  Node.js and Python inputs, stages build/network tools, and collects legal
+  notices.
+
+The final Android job installs the pinned Android toolchain, syncs Capacitor,
+downloads the PRoot and rootfs artifacts, embeds the runtime and legal notices,
+builds APKs, and verifies the embedded runtime. The upstream workflow also
+contains a release-signing step tied to the upstream team's private keystore;
+that signing configuration must **not** be copied or used for Lina1209 releases.
+
+### Integration rule
+
+The current Lina1209 repository is a bootstrap/configuration repository, not a
+checkout of the full upstream source tree. The upstream workflow cannot simply
+be copied into this repository unchanged: its scripts, Gradle project,
+submodules, runtime profile, and build inputs are expected at repository-root
+paths. The source-validation workflow deliberately checks out upstream into a
+subdirectory. A production APK workflow must first establish a reproducible
+source integration layout and then adapt the three build jobs and their
+artifact paths without weakening upstream integrity, audit, or licensing
+checks.
+
+Do not create a placeholder APK, omit the ARM64 runtime, reuse upstream
+signing secrets, or mark the build successful based only on the web bundle.
