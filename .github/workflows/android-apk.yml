@@ -66,11 +66,9 @@ jobs:
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
       - name: Apply patched cross-spawn security override to runtime profile
         run: |
-          mkdir -p scripts/runtime-profile
-          cat > scripts/runtime-profile/pnpm-workspace.yaml <<'YAML'
-          overrides:
-            'cross-spawn@7': 7.1.1
-          YAML
+          test -f scripts/runtime-profile/pnpm-workspace.yaml
+          grep -qE '^  cross-spawn@7: 7\.1\.0$' scripts/runtime-profile/pnpm-workspace.yaml
+          sed -i 's/^  cross-spawn@7: 7\.1\.0$/  cross-spawn@7: 7.1.1/' scripts/runtime-profile/pnpm-workspace.yaml
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
         # 版本唯一来源为 package.json 的 packageManager 字段，避免双重指定冲突
 
@@ -159,11 +157,9 @@ jobs:
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
       - name: Apply patched cross-spawn security override to runtime profile
         run: |
-          mkdir -p scripts/runtime-profile
-          cat > scripts/runtime-profile/pnpm-workspace.yaml <<'YAML'
-          overrides:
-            'cross-spawn@7': 7.1.1
-          YAML
+          test -f scripts/runtime-profile/pnpm-workspace.yaml
+          grep -qE '^  cross-spawn@7: 7\.1\.0$' scripts/runtime-profile/pnpm-workspace.yaml
+          sed -i 's/^  cross-spawn@7: 7\.1\.0$/  cross-spawn@7: 7.1.1/' scripts/runtime-profile/pnpm-workspace.yaml
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
         # 版本唯一来源为 package.json 的 packageManager 字段，避免双重指定冲突
 
@@ -448,11 +444,9 @@ jobs:
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
       - name: Apply patched cross-spawn security override to runtime profile
         run: |
-          mkdir -p scripts/runtime-profile
-          cat > scripts/runtime-profile/pnpm-workspace.yaml <<'YAML'
-          overrides:
-            'cross-spawn@7': 7.1.1
-          YAML
+          test -f scripts/runtime-profile/pnpm-workspace.yaml
+          grep -qE '^  cross-spawn@7: 7\.1\.0$' scripts/runtime-profile/pnpm-workspace.yaml
+          sed -i 's/^  cross-spawn@7: 7\.1\.0$/  cross-spawn@7: 7.1.1/' scripts/runtime-profile/pnpm-workspace.yaml
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
 
       - name: Cache pnpm store (arm64)
@@ -1341,11 +1335,9 @@ jobs:
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
       - name: Apply patched cross-spawn security override to runtime profile
         run: |
-          mkdir -p scripts/runtime-profile
-          cat > scripts/runtime-profile/pnpm-workspace.yaml <<'YAML'
-          overrides:
-            'cross-spawn@7': 7.1.1
-          YAML
+          test -f scripts/runtime-profile/pnpm-workspace.yaml
+          grep -qE '^  cross-spawn@7: 7\.1\.0$' scripts/runtime-profile/pnpm-workspace.yaml
+          sed -i 's/^  cross-spawn@7: 7\.1\.0$/  cross-spawn@7: 7.1.1/' scripts/runtime-profile/pnpm-workspace.yaml
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
 
       - name: Cache pnpm store
