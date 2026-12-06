@@ -65,6 +65,14 @@ jobs:
       - name: Apply Lina1209 app branding
         run: node config/scripts/apply-branding.mjs .
 
+      - name: Verify restricted Base manifest transformation
+        run: |
+          set -euo pipefail
+          node --check config/scripts/apply-base-profile.mjs
+          node config/scripts/apply-base-profile.mjs android/app/src/main/AndroidManifest.xml
+          python3 -c 'import xml.etree.ElementTree as ET; ET.parse("android/app/src/main/AndroidManifest.xml")'
+          ! grep -E 'QUERY_ALL_PACKAGES|GET_INSTALLED_APPS|MANAGE_EXTERNAL_STORAGE|SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|READ_MEDIA_IMAGES|READ_MEDIA_VIDEO|READ_EXTERNAL_STORAGE|ShizukuProvider|DeviceShellUserService|DeepSeekAccessibilityService|OverlayBallService|VirtualScreenService|BootRecoveryReceiver' android/app/src/main/AndroidManifest.xml
+
       - name: Set up Node.js 24.14.0
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
