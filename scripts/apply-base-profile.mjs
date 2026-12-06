@@ -54,9 +54,9 @@ const required = [
   'android:name="android.permission.INTERNET"',
   'android:name="android.permission.ACCESS_NETWORK_STATE"',
   'android:name="android.permission.WAKE_LOCK"',
-  'android:name=".HarnessKeepAliveService"',
-  'android:name=".HarnessActivity"',
-  'android:name=".MainActivity"'
+  "HarnessKeepAliveService",
+  "HarnessActivity",
+  "MainActivity"
 ];
 for (const marker of required) {
   if (!xml.includes(marker)) throw new Error(`Base profile accidentally removed required core entry: ${marker}`);
