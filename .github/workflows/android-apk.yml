@@ -73,7 +73,7 @@ jobs:
           pkg.pnpm ??= {}
           pkg.pnpm.overrides ??= {}
           pkg.pnpm.overrides['cross-spawn@7'] = '7.1.1'
-          await writeFile(path, JSON.stringify(pkg, null, 2) + '\\n')
+          await writeFile(path, JSON.stringify(pkg, null, 2) + '\n')
           NODE
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
         # 版本唯一来源为 package.json 的 packageManager 字段，避免双重指定冲突
@@ -170,7 +170,7 @@ jobs:
           pkg.pnpm ??= {}
           pkg.pnpm.overrides ??= {}
           pkg.pnpm.overrides['cross-spawn@7'] = '7.1.1'
-          await writeFile(path, JSON.stringify(pkg, null, 2) + '\\n')
+          await writeFile(path, JSON.stringify(pkg, null, 2) + '\n')
           NODE
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
         # 版本唯一来源为 package.json 的 packageManager 字段，避免双重指定冲突
@@ -463,7 +463,7 @@ jobs:
           pkg.pnpm ??= {}
           pkg.pnpm.overrides ??= {}
           pkg.pnpm.overrides['cross-spawn@7'] = '7.1.1'
-          await writeFile(path, JSON.stringify(pkg, null, 2) + '\\n')
+          await writeFile(path, JSON.stringify(pkg, null, 2) + '\n')
           NODE
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
 
@@ -1360,7 +1360,7 @@ jobs:
           pkg.pnpm ??= {}
           pkg.pnpm.overrides ??= {}
           pkg.pnpm.overrides['cross-spawn@7'] = '7.1.1'
-          await writeFile(path, JSON.stringify(pkg, null, 2) + '\\n')
+          await writeFile(path, JSON.stringify(pkg, null, 2) + '\n')
           NODE
           pnpm --dir scripts/runtime-profile install --lockfile-only --no-frozen-lockfile --ignore-scripts
 
