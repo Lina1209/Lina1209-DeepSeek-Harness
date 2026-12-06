@@ -936,7 +936,6 @@ jobs:
         with:
           repository: dphmoblie/deepseek-harness-android
           ref: 78252c7e334c998343de53369eca69837d7062ca
-        with:
           fetch-depth: 0
           submodules: recursive
 
@@ -1211,7 +1210,6 @@ jobs:
         with:
           repository: dphmoblie/deepseek-harness-android
           ref: 78252c7e334c998343de53369eca69837d7062ca
-        with:
           fetch-depth: 0
 
       - name: Set up Node.js 24.14.0
