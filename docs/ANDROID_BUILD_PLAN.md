@@ -1,50 +1,51 @@
 # Android build plan
 
-## Decision and scope
+## Project goal
 
-The intended deliverable is a separately branded Android app for Lina1209 Mirror Studio that runs DeepSeek Harness locally without requiring root access. The official DeepSeek Harness CLI is a Node.js application; it is not, by itself, an Android APK.
+Create an independently maintained Android distribution branded **Lina1209 Mirror Studio**, based on the community Android implementation of DeepSeek Harness. The intended runtime is local Ubuntu/PRoot + Node.js + DeepSeek Harness; root access is not required.
 
-For the Android runtime evaluation, this project currently references the community implementation `dphmoblie/deepseek-harness-android`. It packages an Ubuntu/PRoot userspace, Node.js, the Harness runtime, and an Android management interface. This is a third-party project, not an official DeepSeek Android app.
+## Pinned source
 
-## Build requirements to verify
+- Upstream: https://github.com/dphmoblie/deepseek-harness-android
+- Initial integration commit: `78252c7e334c998343de53369eca69837d7062ca`
+- Upstream license: MIT for the app source; bundled runtime components retain their own licenses.
+- Official upstream Harness: https://github.com/deepseek-ai/deepseek-harness
 
-The referenced Android implementation documents these requirements:
+The pin is deliberate. Do not build releases from a moving `main` branch. Update the pin only after reviewing upstream changes, security notes, dependencies, and third-party notices.
 
-- Android 8.0 (API 26) or newer.
-- 64-bit ARM (`arm64-v8a`) device support; no 32-bit ARM build is documented.
-- Several GB of free storage for the extracted Linux runtime and app data.
-- JDK, Android SDK/NDK, CMake, Gradle, Node.js and pnpm versions pinned by the source project.
-- PRoot runner binaries and a matching runtime manifest/root filesystem bundle, with hashes verified before packaging.
+## Current automated step
 
-A device compatibility check and a full build from source are mandatory before publishing an APK.
+`.github/workflows/upstream-source-check.yml` checks out the pinned upstream source and its submodules, applies the project branding labels, installs locked dependencies, builds the web shell, runs unit tests, and runs lint. This is a source-validation workflow; it does **not** yet produce an APK.
 
-## Branding work
+The branding script currently changes only the visible app name and web page title. The upstream Android application ID remains unchanged during this first validation stage to avoid breaking native package references. A unique application ID, icon, splash screen, and complete attribution pass are required before a distributable branded release.
 
-Before a branded release can be built, the source must be adapted and reviewed for:
+## Full APK build requirements
 
-1. App display name: `Lina1209 Mirror Studio`.
-2. A new application ID owned by this distribution, not the upstream package ID.
-3. Original icon and splash artwork; do not reuse upstream artwork without permission.
-4. Updated About, attribution, privacy and open-source notices.
-5. A separate signing key generated for this distribution and stored only in GitHub Actions secrets.
-6. No embedded shared API key or personal credentials.
+1. ARM64 PRoot runner and loader built from the pinned Operit2 toolchain, with hashes and corresponding source.
+2. Ubuntu 24.04 ARM64 root filesystem with pinned Node.js and `@deepseek-ai/dsh` runtime.
+3. Android-adapted Harness web frontend and runtime plugin profile.
+4. Android SDK 35, NDK 27.1.12297006, CMake 3.22.1, JDK 23, and Gradle 8.11.1.
+5. Complete third-party license and corresponding-source material.
+6. A new Lina1209-owned signing key, stored only in repository Actions secrets.
+
+The upstream build documentation is in `docs/android.md` and `THIRD_PARTY_NOTICES.md`. Do not reuse the upstream team's signing key or their signed APK.
 
 ## Release gates
 
-A release is blocked until all of the following are true:
+- The full source is pinned and reviewed.
+- The package ID is unique to this distribution and native references are verified.
+- The icon and display name use Lina1209 Mirror Studio branding.
+- API keys and signing material are never committed.
+- Runtime archives and native libraries are verified against pinned SHA-256 digests.
+- Third-party notices and corresponding-source obligations are complete.
+- GitHub Actions builds the APK from source.
+- APK signature, package ID, and SHA-256 are recorded.
+- A real Android device test confirms installation, first-run setup, runtime startup, model setup, and basic chat.
 
-- Exact upstream commit/tag is pinned; no floating `main` branch in a release build.
-- Full source and binary provenance is recorded.
-- All MIT, GPL, AGPL and other third-party notices and corresponding-source obligations are reviewed.
-- The Android package ID and branding are changed consistently.
-- The build completes in GitHub Actions from source.
-- The APK signature and SHA-256 are recorded.
-- Installation, first-run setup, runtime startup, model configuration and basic chat are tested on a real Android device.
+## Device compatibility
 
-## Current status
+The referenced upstream project documents Android 8.0+ and ARM64 (`arm64-v8a`) only, with several GB of free storage required. Check the target phone's CPU ABI and available storage before attempting installation. A 32-bit ARM device is not supported by the documented build.
 
-Documentation and repository identity are initialized. The Android source has not yet been imported or adapted, no signing key has been created, no GitHub Actions APK build has been run, and no APK is available. These are deliberate release gates: a renamed third-party APK is not a branded source build.
+## Status
 
-## Next implementation step
-
-Import the pinned Android source into a dedicated branch, preserve its complete license and provenance files, then apply the branding changes and add a build workflow. Only after that workflow produces a verifiable artifact should a Release be created.
+The repository contains project documentation, and the source-validation workflow is being added. No branded APK is available yet. A successful web validation is not an APK build or a real-device test.
