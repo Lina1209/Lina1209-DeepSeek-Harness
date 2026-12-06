@@ -87,8 +87,8 @@ const launcherFiles = [
 for (const item of launcherFiles) {
   const path = resolve(root, item.path)
   await mkdir(dirname(path), { recursive: true })
-  await writeFile(path, item.content + '\\n', 'utf8')
-  process.stdout.write(`Created Lina1209 launcher resource: ${item.path}\\n`)
+  await writeFile(path, item.content + '\n', 'utf8')
+  process.stdout.write(`Created Lina1209 launcher resource: ${item.path}\n`)
 }
 
 process.stdout.write('Lina1209 adaptive launcher icon resources generated.\\n')
