@@ -80,8 +80,9 @@ const forbidden = [
   ".BootRecoveryReceiver",
   ".virtualscreen.VirtualScreenActivity"
 ];
+const activeXml = xml.replace(/<!--[\\s\\S]*?-->/g, "");
 for (const marker of forbidden) {
-  if (xml.includes(marker)) throw new Error(`Base profile still contains restricted entry: ${marker}`);
+  if (activeXml.includes(marker)) throw new Error(`Base profile still contains restricted entry: ${marker}`);
 }
 if (xml === original) throw new Error("Base profile made no changes");
 fs.writeFileSync(manifestPath, xml);
