@@ -5,7 +5,6 @@
  * The Full profile is built from the untouched manifest.
  */
 import fs from "node:fs";
-import path from "node:path";
 
 const manifestPath = process.argv[2] ?? "android/app/src/main/AndroidManifest.xml";
 let xml = fs.readFileSync(manifestPath, "utf8");
@@ -33,7 +32,10 @@ for (const permission of [
   "android.permission.MANAGE_EXTERNAL_STORAGE",
   "android.permission.SYSTEM_ALERT_WINDOW",
   "android.permission.REQUEST_INSTALL_PACKAGES",
-  "android.permission.RECEIVE_BOOT_COMPLETED"
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.READ_MEDIA_IMAGES",
+  "android.permission.READ_MEDIA_VIDEO",
+  "android.permission.READ_EXTERNAL_STORAGE"
 ]) removeSelfClosing("uses-permission", "android:name", permission);
 
 removeBlock("provider", "android:name", "rikka.shizuku.ShizukuProvider");
@@ -67,6 +69,9 @@ const forbidden = [
   "android.permission.SYSTEM_ALERT_WINDOW",
   "android.permission.REQUEST_INSTALL_PACKAGES",
   "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.READ_MEDIA_IMAGES",
+  "android.permission.READ_MEDIA_VIDEO",
+  "android.permission.READ_EXTERNAL_STORAGE",
   "rikka.shizuku.ShizukuProvider",
   ".shizuku.DeviceShellUserService",
   ".OverlayBallService",
