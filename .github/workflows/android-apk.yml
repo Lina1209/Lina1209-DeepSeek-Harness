@@ -47,9 +47,6 @@ jobs:
         with:
           repository: dphmoblie/deepseek-harness-android
           ref: 78252c7e334c998343de53369eca69837d7062ca
-        with:
-          repository: dphmoblie/deepseek-harness-android
-          ref: 78252c7e334c998343de53369eca69837d7062ca
           submodules: recursive
       - name: Checkout Lina1209 project configuration
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -132,9 +129,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: dphmoblie/deepseek-harness-android
-          ref: 78252c7e334c998343de53369eca69837d7062ca
         with:
           repository: dphmoblie/deepseek-harness-android
           ref: 78252c7e334c998343de53369eca69837d7062ca
@@ -416,9 +410,6 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: dphmoblie/deepseek-harness-android
-          ref: 78252c7e334c998343de53369eca69837d7062ca
         with:
           repository: dphmoblie/deepseek-harness-android
           ref: 78252c7e334c998343de53369eca69837d7062ca
@@ -1306,9 +1297,6 @@ jobs:
         api: [26, 27, 29]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: dphmoblie/deepseek-harness-android
-          ref: 78252c7e334c998343de53369eca69837d7062ca
         with:
           repository: dphmoblie/deepseek-harness-android
           ref: 78252c7e334c998343de53369eca69837d7062ca
