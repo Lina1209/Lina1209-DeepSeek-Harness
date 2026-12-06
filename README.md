@@ -32,6 +32,7 @@ The upstream DeepSeek Harness itself is a developer preview and may introduce br
 - [Official DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 - [Android implementation being evaluated](https://github.com/dphmoblie/deepseek-harness-android)
 - [Build and release plan](docs/ANDROID_BUILD_PLAN.md)
+- [AI Work product specification and app/game creation roadmap](docs/AI_WORK_PRODUCT_SPEC.md)
 - [Releases](https://github.com/Lina1209/Lina1209-DeepSeek-Harness/releases)
 
 ## License
