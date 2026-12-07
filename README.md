@@ -1,40 +1,123 @@
+<div align="center">
+
 # Lina1209 DeepSeek Harness
 
-**Android AI-workbench project by Lina1209 Mirror Studio.**
+### Твоя мобильная AI-мастерская для идей, кода и экспериментов
 
-This repository is the home for a branded Android distribution of the open-source [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
+**Lina1209 Mirror Studio** · Android · Русский интерфейс · Open-source foundation
 
-> **Status: preparation stage.** No APK is published from this repository yet. A successful GitHub Actions run and a real-device installation test are required before a build can be called ready.
+[Репозиторий](https://github.com/Lina1209/Lina1209-DeepSeek-Harness) · [Сборки Android](https://github.com/Lina1209/Lina1209-DeepSeek-Harness/actions) · [Планы развития](docs/AI_WORK_PRODUCT_SPEC.md)
 
-## What we are building
+</div>
 
-- An Android app branded **Lina1209 Mirror Studio**.
-- A local, on-device runtime for DeepSeek Harness (no root access).
-- A clear first-run setup for the model provider/API key and runtime.
-- A later desktop build, kept separate from the Android release.
+---
 
-## Android target
+> **Первый публичный preview — v0.1.0-preview.** Android Base APK успешно собран в GitHub Actions. Это тестовая сборка для ознакомления, а не финальный стабильный релиз.
 
-The current community Android implementation used for technical evaluation is [dphmoblie/deepseek-harness-android](https://github.com/dphmoblie/deepseek-harness-android). Its published documentation describes Android 8.0+ and 64-bit ARM (arm64-v8a) support, with several GB of free storage required. Compatibility must be checked on the target phone before installation.
+## Что это за проект?
 
-The upstream DeepSeek Harness itself is a developer preview and may introduce breaking changes. See its [official repository](https://github.com/deepseek-ai/deepseek-harness) and [safety notice](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md).
+**Lina1209 DeepSeek Harness** — независимый Android-проект Lina1209 Mirror Studio на основе открытого DeepSeek Harness и community Android implementation.
 
-## Important
+Наша идея — превратить телефон в удобную точку входа в мир AI-разработки: задавать вопросы, исследовать идеи, работать с кодом и постепенно перейти к созданию собственных сайтов, приложений и игр.
 
-- This is an independent community project, not an official DeepSeek product.
-- The app will not include a shared API key. Each user must configure their own provider credentials.
-- Never commit API keys, signing keys, keystores, passwords, or personal tokens.
-- APKs will be published only after the source, bundled runtime, third-party notices, signing, and build provenance have been reviewed.
-- Do not install APKs from unofficial mirrors. Use Releases in this repository once a verified build exists.
+Проект развивается поэтапно. Мы отдельно отмечаем то, что уже проверено, и то, что пока находится в планах.
 
-## Project links
+## Что уже есть в preview
 
-- [Official DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-- [Android implementation being evaluated](https://github.com/dphmoblie/deepseek-harness-android)
-- [Build and release plan](docs/ANDROID_BUILD_PLAN.md)
-- [AI Work product specification and app/game creation roadmap](docs/AI_WORK_PRODUCT_SPEC.md)
-- [Releases](https://github.com/Lina1209/Lina1209-DeepSeek-Harness/releases)
+- **Android Base APK** — сборка ARM64 с локальным runtime-комплектом.
+- **Русский язык интерфейса** — добавлена начальная русская локализация; часть второстепенных и длинных текстов пока остаётся на английском.
+- **Ограниченный Base-профиль разрешений** — удалены некоторые широкие разрешения и интеграции, не нужные базовому сценарию.
+- **Автоматическая проверка сборки** — GitHub Actions выполняет проверки и собирает APK.
+- **Брендинг Lina1209 Mirror Studio** — собственное имя проекта и направление визуальной идентичности.
 
-## License
+## Плагины и инструменты: направление развития
 
-The project-specific documentation and original files in this repository are provided under the MIT License. Imported components retain their own licenses and notices. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistribution.
+Мы хотим развивать Harness как расширяемую AI-мастерскую. В проектной спецификации предусмотрены следующие направления:
+
+| Направление | Что планируется |
+|---|---|
+| 🧩 Плагины и инструменты | Подключаемые инструменты с понятными разрешениями и настройками |
+| 💻 Код и проекты | Файлы проекта, редактор, поиск, история изменений |
+| 🌐 Сайты и приложения | Создание веб-приложений и PWA из описания идеи |
+| 🎮 Игры | Стартовые проекты и прототипы небольших 2D/browser-игр |
+| 🧠 AI Work / агенты | Разбиение задач на этапы, контроль прогресса и подтверждение важных действий |
+| 🔧 Запуск и тесты | Изолированная среда, логи, проверки и диагностика |
+| 🐙 GitHub | Репозитории, ветки, коммиты, Pull Requests и CI |
+| 📚 Файлы и исследования | Импорт материалов, анализ документации и экспорт результатов |
+| 🎙️ Голос | Дополнительный голосовой ввод и озвучивание |
+
+**Важно:** этот список — продуктовая дорожная карта, а не перечень функций, уже доступных в текущем APK. Плагины, агенты, редактор, запуск проектов и игровые инструменты будут отмечаться как доступные только после реализации и тестирования.
+
+## Модели и провайдеры
+
+В дорожной карте предусмотрена архитектура для нескольких AI-провайдеров:
+
+- DeepSeek
+- Anthropic Claude
+- xAI Grok
+- Google Gemini
+- OpenAI
+
+Каждый провайдер должен появляться в списке доступных только после реализации и проверки отдельного адаптера. Наличие подписки на чат-сервис не означает, что API входит в неё бесплатно. Для API могут потребоваться собственные ключи и отдельная оплата провайдера.
+
+**Никогда не публикуйте API-ключи** в Issues, Pull Requests, скриншотах, исходном коде или APK.
+
+## Скачать и попробовать
+
+Последняя успешная Android Base-сборка:
+
+- [GitHub Actions run #47794754879](https://github.com/Lina1209/Lina1209-DeepSeek-Harness/actions/runs/47794754879)
+- В разделе **Artifacts** находится `dsh-harness-android-base-debug`.
+- Внутри ZIP находится `app-debug.apk`.
+
+Это крупный preview-артефакт (около 417 MiB в распакованном виде). Для загрузки лучше использовать Wi-Fi.
+
+### Перед установкой
+
+- Сборка является **debug/preview**, не production-signed release.
+- Для текущей ранней версии ещё не подтверждены отдельный уникальный package ID и постоянная подпись для безопасных обновлений.
+- Не удаляйте предыдущую установленную версию, пока не проверена совместимость подписи и не сохранены важные данные.
+- Совместимость зависит от ARM64-устройства и свободного места.
+- Не устанавливайте APK из сторонних зеркал.
+
+## Дорожная карта
+
+1. Надёжная Android-основа, проверка подписи, package ID и установки.
+2. Рабочее пространство проектов, файлы и редактор.
+3. Безопасные инструменты, плагины и AI Work-процессы.
+4. Проверенные адаптеры DeepSeek, Claude, Grok, Gemini и OpenAI.
+5. Сборка приложений и игр, затем отдельное desktop-направление.
+
+Подробности: [AI Work specification](docs/AI_WORK_PRODUCT_SPEC.md) и [Android build plan](docs/ANDROID_BUILD_PLAN.md).
+
+## Принципы проекта
+
+- Без встроенных общих API-ключей.
+- Без скрытого доступа к устройству и другим приложениям.
+- Изолированное выполнение создаваемого кода.
+- Подтверждение перед удалением, публикацией, развёртыванием и другими важными действиями.
+- Сохранение лицензий и уведомлений всех сторонних компонентов.
+- Честное разделение готовых функций и планов.
+
+## Важные ссылки
+
+- [Официальный DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
+- [Community Android implementation](https://github.com/dphmoblie/deepseek-harness-android)
+- [Android build plan](docs/ANDROID_BUILD_PLAN.md)
+- [AI Work specification](docs/AI_WORK_PRODUCT_SPEC.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [GitHub Actions](https://github.com/Lina1209/Lina1209-DeepSeek-Harness/actions)
+
+## Независимый проект
+
+Это независимый community-проект Lina1209 Mirror Studio, не официальный продукт DeepSeek и не аффилирован с DeepSeek. Исходные компоненты и зависимости сохраняют собственные лицензии и условия.
+
+---
+
+<div align="center">
+
+**Lina1209 Mirror Studio**
+
+*От идеи — к проекту. От проекта — к возможностям.*
+
+</div>
