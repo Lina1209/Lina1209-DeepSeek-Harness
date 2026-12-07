@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d22">
+  <meta name="description" content="Lina1209 DeepSeek Harness — мобильная AI-мастерская Lina1209 Mirror Studio. Android preview, русский интерфейс, планы AI Work и инструменты разработки.">
+  <meta property="og:title" content="Lina1209 DeepSeek Harness">
+  <meta property="og:description" content="Твоя мобильная AI-мастерская — от идеи к проекту.">
+  <meta property="og:image" content="./assets/brand-hero.svg">
+  <title>Lina1209 DeepSeek Harness · Mirror Studio</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Lina1209 Mirror Studio">
+      <img src="./assets/icon.svg" alt="" width="42" height="42">
+      <span><b>Lina1209</b><small> MIRROR STUDIO</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav id="mainNav">
+      <a href="#about">О проекте</a><a href="#features">Возможности</a><a href="#roadmap">Планы</a><a href="#download">Скачать</a>
+    </nav>
+    <button class="install-button" id="installButton" hidden>Установить PWA</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ANDROID · AI WORKBENCH · OPEN SOURCE</div>
+        <h1>Идеи становятся<br><em>проектами.</em></h1>
+        <p class="lead">Lina1209 DeepSeek Harness — мобильная AI-мастерская для общения с ИИ, исследования идей и будущей разработки собственных цифровых продуктов.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/Lina1209/Lina1209-DeepSeek-Harness/actions" target="_blank" rel="noopener">Открыть сборки <span>↗</span></a>
+          <a class="button secondary" href="#about">Узнать о проекте</a>
+        </div>
+        <div class="hero-meta"><span>🇷🇺 Начальная русская локализация</span><span>📱 Android ARM64 preview</span></div>
+      </div>
+      <div class="hero-art">
+        <img src="./assets/brand-hero.svg" alt="Фирменная иллюстрация Lina1209 DeepSeek Harness">
+        <div class="floating-chip chip-one">✦ AI Work</div>
+        <div class="floating-chip chip-two">⌘ Code Studio</div>
+      </div>
+    </section>
+
+    <section class="status-strip section-wrap">
+      <div><span class="status-dot"></span><b>Preview build</b><small>Первый Android Base APK успешно собран в CI</small></div>
+      <div><b>v0.4.7</b><small>Версия исходной Android-сборки</small></div>
+      <div><b>MIT</b><small>Для оригинальных файлов проекта</small></div>
+    </section>
+
+    <section class="content-section section-wrap" id="about">
+      <div class="section-heading"><span class="eyebrow">01 / О ПРОЕКТЕ</span><h2>Не просто чат.<br><em>Творческая мастерская.</em></h2></div>
+      <div class="about-grid">
+        <p class="large-copy">Мы развиваем мобильную платформу, в которой искусственный интеллект помогает пройти путь от идеи и технического плана до структуры проекта, кода и проверяемого результата.</p>
+        <div class="note-card"><span class="note-icon">✧</span><p>Сейчас это ранняя Android-основа. Большие инструменты и интеграции появляются по мере разработки и тестирования — мы честно отделяем готовое от запланированного.</p></div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="features">
+      <div class="section-heading"><span class="eyebrow">02 / ОСНОВА И НАПРАВЛЕНИЯ</span><h2>Одна мастерская.<br><em>Много возможностей.</em></h2></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span>📱</span><h3>Android Harness</h3><p>Мобильная оболочка с ARM64 runtime и ограниченным Base-профилем разрешений.</p><small class="tag ready">Есть в preview</small></article>
+        <article class="feature-card"><span>🌐</span><h3>Русский интерфейс</h3><p>Добавлен русский язык; часть длинных и второстепенных строк пока остаётся английской.</p><small class="tag ready">Начальная версия</small></article>
+        <article class="feature-card"><span>🧩</span><h3>Плагины и инструменты</h3><p>Расширяемые инструменты с понятными разрешениями и контролем важных действий.</p><small class="tag planned">В планах</small></article>
+        <article class="feature-card"><span>💻</span><h3>Code Workspace</h3><p>Проекты, дерево файлов, редактор, поиск, история изменений и экспорт.</p><small class="tag planned">В планах</small></article>
+        <article class="feature-card"><span>🎮</span><h3>Создание игр</h3><p>Стартовые проекты и прототипы 2D/browser-игр с дальнейшим развитием.</p><small class="tag planned">В планах</small></article>
+        <article class="feature-card"><span>🤖</span><h3>AI Work и модели</h3><p>Пошаговые агентные задачи и адаптеры DeepSeek, Claude, Grok, Gemini и OpenAI.</p><small class="tag planned">В планах</small></article>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="roadmap">
+      <div class="section-wrap roadmap-inner">
+        <div class="section-heading"><span class="eyebrow">03 / ДОРОЖНАЯ КАРТА</span><h2>От первого запуска<br><em>к своей экосистеме.</em></h2></div>
+        <div class="timeline">
+          <div class="timeline-item active"><span>01</span><div><b>Android foundation</b><p>Проверка runtime, русская локализация, подпись и безопасные обновления.</p><small>Текущий этап</small></div></div>
+          <div class="timeline-item"><span>02</span><div><b>Creation workspace</b><p>Проекты, файлы, редактор и первые веб-приложения и мини-игры.</p></div></div>
+          <div class="timeline-item"><span>03</span><div><b>AI Work и плагины</b><p>Агентные процессы, инструменты, контроль действий и интеграция с GitHub.</p></div></div>
+          <div class="timeline-item"><span>04</span><div><b>Multi-provider и desktop</b><p>Проверенные адаптеры моделей, сборка проектов и отдельное desktop-направление.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="download">
+      <div class="download-card">
+        <div><span class="eyebrow">04 / ПОПРОБОВАТЬ</span><h2>Начни с preview.</h2><p>Открой GitHub Actions, выбери последнюю успешную сборку и скачай Android Base artifact. Внутри ZIP находится APK.</p><p class="fine-print">Debug preview не является стабильным подписанным релизом. Не удаляй прежнюю установку, пока не проверена новая подпись и не сохранены данные.</p></div>
+        <div class="download-actions"><a class="button primary" href="https://github.com/Lina1209/Lina1209-DeepSeek-Harness/actions" target="_blank" rel="noopener">Android сборки ↗</a><a class="button secondary" href="https://github.com/Lina1209/Lina1209-DeepSeek-Harness" target="_blank" rel="noopener">Репозиторий ↗</a></div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap final-cta">
+      <p class="eyebrow">LINA1209 MIRROR STUDIO</p>
+      <h2>Создавай. Исследуй.<br><em>Воплощай идеи.</em></h2>
+      <p>От идеи — к проекту. От проекта — к возможностям.</p>
+      <a href="https://github.com/Lina1209/Lina1209-DeepSeek-Harness" class="text-link" target="_blank" rel="noopener">Перейти в GitHub <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer"><span>♛ Lina1209 Mirror Studio</span><span>Independent community project · MIT for original files</span><a href="https://github.com/Lina1209/Lina1209-DeepSeek-Harness/blob/main/LICENSE">Лицензия MIT</a></footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>
