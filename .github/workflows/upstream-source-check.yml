@@ -1,0 +1,77 @@
+name: Upstream Android source validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/upstream-source-check.yml'
+      - 'scripts/apply-branding.mjs'
+      - 'docs/ANDROID_BUILD_PLAN.md'
+  push:
+    branches:
+      - integration/android-source-bootstrap
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-source-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UPSTREAM_REPOSITORY: dphmoblie/deepseek-harness-android
+  UPSTREAM_COMMIT: 78252c7e334c998343de53369eca69837d7062ca
+
+jobs:
+  validate-upstream:
+    name: Validate pinned Android source and branded web build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout project configuration
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Checkout upstream Android source at pinned commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ env.UPSTREAM_REPOSITORY }}
+          ref: ${{ env.UPSTREAM_COMMIT }}
+          path: upstream
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Verify exact upstream revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          ACTUAL="$(git -C upstream rev-parse HEAD)"
+          test "$ACTUAL" = "$UPSTREAM_COMMIT"
+          echo "Validated upstream commit: $ACTUAL"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.14.0'
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: '11.19.0'
+
+      - name: Apply Lina1209 branding labels
+        run: node scripts/apply-branding.mjs upstream
+
+      - name: Install upstream dependencies
+        working-directory: upstream
+        run: pnpm install --frozen-lockfile
+
+      - name: Build branded web shell
+        working-directory: upstream
+        run: pnpm run build
+
+      - name: Run upstream unit tests
+        working-directory: upstream
+        run: pnpm test
+
+      - name: Run upstream lint
+        working-directory: upstream
+        run: pnpm run lint
