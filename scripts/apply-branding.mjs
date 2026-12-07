@@ -183,6 +183,11 @@ await replaceExactly(
   "const exportName = { 'zh-TW': 'traditionalChinese', en: 'english', ja: 'japanese', ko: 'korean', ru: 'russian' }[language]"
 )
 await replaceExactly(
+  'src/downloadTelemetry.ts',
+  "  ko: { second: '초', minute: '분', minuteShort: '분', hour: '시간', space: '' },\n}",
+  "  ko: { second: '초', minute: '분', minuteShort: '분', hour: '시간', space: '' },\n  ru: { second: 'сек', minute: 'мин', minuteShort: 'мин', hour: 'ч', space: ' ' },\n}"
+)
+await replaceExactly(
   'android/app/src/main/java/io/deepseekharness/mobile/AppLanguage.kt',
   'val SUPPORTED = listOf("zh-CN", "zh-TW", "en", "ja", "ko")',
   'val SUPPORTED = listOf("zh-CN", "zh-TW", "en", "ja", "ko", "ru")'
