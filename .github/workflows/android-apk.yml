@@ -60,7 +60,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Lina1209/Lina1209-DeepSeek-Harness
-          ref: integration/android-source-bootstrap
+          ref: ${{ github.sha }}
           path: config
       - name: Apply Lina1209 app branding
         run: node config/scripts/apply-branding.mjs .
@@ -158,7 +158,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Lina1209/Lina1209-DeepSeek-Harness
-          ref: integration/android-source-bootstrap
+          ref: ${{ github.sha }}
           path: config
       - name: Apply Lina1209 app branding
         run: node config/scripts/apply-branding.mjs .
@@ -322,7 +322,7 @@ jobs:
         run: cp .wrapper-bootstrap/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
 
       - name: Build signed release APK + lint + unit tests + instrumented test APK
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.release_type == 'stable'))
         env:
           # Secrets exist only for this trusted step; PR jobs never receive them.
           DSH_KEYSTORE_BASE64: ${{ secrets.DSH_KEYSTORE_BASE64 }}
@@ -337,25 +337,25 @@ jobs:
           fi
           ./gradlew assembleRelease lintRelease testDebugUnitTest assembleDebugAndroidTest --no-daemon
 
-      - name: Build unsigned debug APK + lint + unit tests + instrumented test APK (PR)
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+      - name: Build unsigned debug APK + lint + unit tests + instrumented test APK (preview)
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (github.ref != 'refs/heads/main' || inputs.release_type != 'stable'))
         working-directory: android
         run: ./gradlew assembleDebug lintDebug lintRelease testDebugUnitTest assembleDebugAndroidTest --no-daemon
 
       - name: 校验 APK 团队签名（证书指纹与团队密钥库一致）
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.release_type == 'stable'))
         run: python3 scripts/verify-apk-signature.py --apk android/app/build/outputs/apk/release/app-release.apk
 
       - name: Verify the final APK bundled runtime integrity
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.release_type == 'stable'))
         run: python3 scripts/verify-bundle.py --apk android/app/build/outputs/apk/release/app-release.apk
 
       - name: Verify the unsigned debug APK bundled runtime integrity (PR)
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (github.ref != 'refs/heads/main' || inputs.release_type != 'stable'))
         run: python3 scripts/verify-bundle.py --apk android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload release APK
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.release_type == 'stable'))
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: dsh-harness-android-release
@@ -363,7 +363,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload unsigned debug APK (PR / preview)
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (github.ref != 'refs/heads/main' || inputs.release_type != 'stable'))
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ github.event_name == 'pull_request' && 'dsh-harness-android-debug-pr' || format('dsh-harness-android-{0}-debug', inputs.build_profile || 'full') }}
@@ -449,7 +449,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Lina1209/Lina1209-DeepSeek-Harness
-          ref: integration/android-source-bootstrap
+          ref: ${{ github.sha }}
           path: config
       - name: Apply Lina1209 app branding
         run: node config/scripts/apply-branding.mjs .
@@ -1340,7 +1340,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Lina1209/Lina1209-DeepSeek-Harness
-          ref: integration/android-source-bootstrap
+          ref: ${{ github.sha }}
           path: config
       - name: Apply Lina1209 app branding
         run: node config/scripts/apply-branding.mjs .
