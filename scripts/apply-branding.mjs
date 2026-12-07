@@ -42,7 +42,7 @@ for (const item of replacements) {
   process.stdout.write(`Branded: ${item.path}\n`)
 }
 
-process.stdout.write('Branding labels applied. Package ID remains upstream for this initial validation build.\n')
+process.stdout.write('Branding labels and dedicated Lina1209 application ID applied.\n')
 
 
 const launcherFiles = [
