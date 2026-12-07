@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d22"/><stop offset=".55" stop-color="#171341"/><stop offset="1" stop-color="#0b2d4a"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7b43ff"/><stop offset="1" stop-color="#25a9ff"/></linearGradient></defs>
+<rect width="900" height="1200" rx="40" fill="url(#b)"/><circle cx="740" cy="200" r="250" fill="#875bff" opacity=".16"/><circle cx="150" cy="900" r="250" fill="#24b9db" opacity=".13"/>
+<text x="75" y="105" font-family="Arial,sans-serif" font-size="25" letter-spacing="5" fill="#ffd99a">LINA1209 MIRROR STUDIO</text>
+<text x="75" y="245" font-family="Arial,sans-serif" font-size="100" font-weight="800" fill="#fff">DEEPSEEK</text><text x="75" y="355" font-family="Arial,sans-serif" font-size="100" font-weight="800" fill="#c5a1ff">HARNESS</text>
+<rect x="75" y="410" width="750" height="105" rx="24" fill="#172650" stroke="#83cfff" stroke-width="3"/><text x="112" y="478" font-family="Arial,sans-serif" font-size="43" font-weight="700" fill="#fff">ANDROID · РУССКИЙ ИНТЕРФЕЙС</text>
+<text x="75" y="610" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#ffd99a">ПЕРВЫЙ PREVIEW</text>
+<g font-family="Arial,sans-serif" font-size="31" fill="#f6f5ff"><text x="110" y="690">✓  Android Base APK собран в CI</text><text x="110" y="755">✓  Начальная русская локализация</text><text x="110" y="820">✓  Ограниченный Base-профиль</text><text x="110" y="885">✓  ARM64 runtime в комплекте</text></g>
+<rect x="75" y="955" width="750" height="145" rx="28" fill="#182349" stroke="#c49bff" stroke-width="3"/><text x="110" y="1015" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#8bd5ff">ЧТО ДАЛЬШЕ?</text><text x="110" y="1065" font-family="Arial,sans-serif" font-size="27" fill="#fff">Плагины · AI Work · Код · Сайты · Игры</text>
+<text x="75" y="1150" font-family="Arial,sans-serif" font-size="22" fill="#ffd99a">v0.4.7-preview · ТЕСТОВАЯ СБОРКА</text>
+</svg>
