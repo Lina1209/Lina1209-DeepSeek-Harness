@@ -10,6 +10,16 @@ const replacements = [
     after: "appName: 'Lina1209 Mirror Studio'",
   },
   {
+    path: 'capacitor.config.ts',
+    before: "appId: 'io.deepseekharness.mobile'",
+    after: "appId: 'com.lina1209.mirrorstudio'",
+  },
+  {
+    path: 'android/app/build.gradle',
+    before: "applicationId 'io.deepseekharness.mobile'",
+    after: "applicationId 'com.lina1209.mirrorstudio'",
+  },
+  {
     path: 'android/app/src/main/res/values/strings.xml',
     before: '<string name="app_name">DeepSeek Harness</string>',
     after: '<string name="app_name">Lina1209 Mirror Studio</string>',
