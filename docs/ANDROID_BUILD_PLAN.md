@@ -13,28 +13,37 @@ Create an independently maintained Android distribution branded **Lina1209 Mirro
 
 The pin is deliberate. Do not build releases from a moving `main` branch. Update the pin only after reviewing upstream changes, security notes, dependencies, and third-party notices.
 
-## Current automated step
+## Current verified preview pipeline
 
-`.github/workflows/upstream-source-check.yml` checks out the pinned upstream source and its submodules, applies the project branding labels, installs locked dependencies, builds the web shell, runs unit tests, and runs lint. This is a source-validation workflow; it does **not** yet produce an APK.
+The repository now contains an Android CI workflow at `.github/workflows/android-apk.yml`. The successful main-branch preview run:
 
-The branding script currently changes only the visible app name and web page title. The upstream Android application ID remains unchanged during this first validation stage to avoid breaking native package references. A unique application ID, icon, splash screen, and complete attribution pass are required before a distributable branded release.
+- Workflow run: [#47794754879](https://github.com/Lina1209/Lina1209-DeepSeek-Harness/actions/runs/47794754879)
+- Source commit: `d5a28eec514529f24239eaf1490acbab58c6d402`
+- Artifact: `dsh-harness-android-base-debug`
+- APK inside the artifact: `app-debug.apk` (approximately 417 MiB)
 
-## Full APK build requirements
+The workflow completed its checks and built the Android Base debug APK. It applied Lina1209 branding, the restricted Base manifest profile, the ARM64 PRoot/runtime bundle, legal-notice verification, and the Android build/test steps.
 
-1. ARM64 PRoot runner and loader built from the pinned Operit2 toolchain, with hashes and corresponding source.
-2. Ubuntu 24.04 ARM64 root filesystem with pinned Node.js and `@deepseek-ai/dsh` runtime.
-3. Android-adapted Harness web frontend and runtime plugin profile.
-4. Android SDK 35, NDK 27.1.12297006, CMake 3.22.1, JDK 23, and Gradle 8.11.1.
-5. Complete third-party license and corresponding-source material.
-6. A new Lina1209-owned signing key, stored only in repository Actions secrets.
+The Android app now includes an initial Russian language option. This is not a complete translation: some secondary and longer strings remain in English.
 
-The upstream build documentation is in `docs/android.md` and `THIRD_PARTY_NOTICES.md`. Do not reuse the upstream team's signing key or their signed APK.
+## Current preview limitations
 
-## Release gates
+This artifact is a **debug/preview build**, not a production-signed stable release. It must not be described as a final distributable release.
 
-- The full source is pinned and reviewed.
+The initial integration still needs:
+- A unique Lina1209 application ID and verification of native/provider/deep-link references.
+- A Lina1209-owned production signing key stored only in Actions secrets.
+- Signature verification and a documented update/backup path.
+- Final review of third-party notices and corresponding-source obligations for the exact packaged runtime.
+- Additional real-device testing of installation, first-run setup, runtime startup, model setup, and basic chat.
+
+The current Base profile intentionally removes selected broad permissions and integrations. It is a restricted profile, not a guarantee of Play certification or complete security.
+
+## Production release gates
+
+- The full source and all build inputs are pinned and reviewed.
 - The package ID is unique to this distribution and native references are verified.
-- The icon and display name use Lina1209 Mirror Studio branding.
+- The icon, splash screen and display name use Lina1209 Mirror Studio branding.
 - API keys and signing material are never committed.
 - Runtime archives and native libraries are verified against pinned SHA-256 digests.
 - Third-party notices and corresponding-source obligations are complete.
@@ -46,9 +55,11 @@ The upstream build documentation is in `docs/android.md` and `THIRD_PARTY_NOTICE
 
 The referenced upstream project documents Android 8.0+ and ARM64 (`arm64-v8a`) only, with several GB of free storage required. Check the target phone's CPU ABI and available storage before attempting installation. A 32-bit ARM device is not supported by the documented build.
 
-## Status
+## Product roadmap
 
-The repository contains project documentation, and the source-validation workflow is being added. No branded APK is available yet. A successful web validation is not an APK build or a real-device test.
+The AI Work product specification describes future project creation, editor/workspace, plugin/tool expansion, agent workflows, GitHub operations, multiple model providers, app/game builds, and desktop support. These are roadmap goals, not features to claim as shipped until each has been implemented and tested.
+
+See [AI Work product specification](AI_WORK_PRODUCT_SPEC.md) and [preview release notes](RELEASE_NOTES_v0.1.0-preview.md).
 
 ## Verified upstream CI pipeline (pinned revision)
 
@@ -79,11 +90,9 @@ The current Lina1209 repository is a bootstrap/configuration repository, not a
 checkout of the full upstream source tree. The upstream workflow cannot simply
 be copied into this repository unchanged: its scripts, Gradle project,
 submodules, runtime profile, and build inputs are expected at repository-root
-paths. The source-validation workflow deliberately checks out upstream into a
-subdirectory. A production APK workflow must first establish a reproducible
-source integration layout and then adapt the three build jobs and their
-artifact paths without weakening upstream integrity, audit, or licensing
-checks.
+paths. The current workflow deliberately checks out upstream into a
+subdirectory. Continue adapting the pipeline without weakening upstream
+integrity, audit, or licensing checks.
 
 Do not create a placeholder APK, omit the ARM64 runtime, reuse upstream
-signing secrets, or mark the build successful based only on the web bundle.
+signing secrets, or mark a build successful based only on the web bundle.
