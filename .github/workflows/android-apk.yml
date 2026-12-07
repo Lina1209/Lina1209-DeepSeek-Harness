@@ -964,7 +964,7 @@ jobs:
     permissions:
       contents: write
     # 推送分支只做构建与验证；发布必须手动 workflow_dispatch 并选择 release_type
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.event.inputs.release_type != '' && inputs.webview_smoke != true
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_type == 'stable' && inputs.webview_smoke != true
     runs-on: ubuntu-24.04
     steps:
       # 需要完整历史与标签：Release 说明里的「变更内容」由上一个发布标签到本次提交的
