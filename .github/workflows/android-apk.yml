@@ -1446,38 +1446,3 @@ jobs:
             android/app/build/reports/androidTests
             android/app/build/outputs/androidTest-results
           if-no-files-found: ignore
-
-
-  publish-release:
-    name: Publish signed GitHub Release
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_type == 'stable'
-    needs: [build]
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: ${{ github.sha }}
-          path: config
-
-      - name: Download verified signed APK artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh run download "${GITHUB_RUN_ID}" --name dsh-harness-android-release --dir release
-
-      - name: Create GitHub Release and attach APK
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          apks=(release/*.apk)
-          test "${#apks[@]}" -gt 0
-          sha256sum "${apks[@]}" > release/SHA256SUMS.txt
-          gh release create "v${APP_VERSION}" "${apks[@]}" release/SHA256SUMS.txt \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "Lina1209 DeepSeek Harness v${APP_VERSION}" \
-            --notes-file config/docs/releases/RELEASE_NOTES_v0.4.7.md \
-            --target main
