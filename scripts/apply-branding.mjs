@@ -207,9 +207,3 @@ const ruStringsDir = resolve(root, 'android/app/src/main/res/values-ru')
 await mkdir(ruStringsDir, { recursive: true })
 await writeFile(resolve(ruStringsDir, 'strings.xml'), ruStrings, 'utf8')
 process.stdout.write('Russian language resources generated.\n')
-
-await replaceExactly(
-  'src/components/LanguageSettings.tsx',
-  '<span lang="ko">앱 언어를 선택하세요. 설정에서 언제든지 변경할 수 있습니다.</span>',
-  '<span lang="ko">앱 언어를 선택하세요. 설정에서 언제든지 변경할 수 있습니다.</span>\\n            <br />\\n            <span lang="ru">Выберите язык приложения. Позже его можно изменить в настройках.</span>'
-)
