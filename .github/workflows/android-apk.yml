@@ -22,7 +22,7 @@ on:
       build_profile:
         description: 'APK profile: full (default) or restricted base'
         required: false
-        default: 'full'
+        default: 'base'
         type: choice
         options:
           - full
