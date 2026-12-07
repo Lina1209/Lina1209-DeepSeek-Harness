@@ -26,8 +26,8 @@ The profile cannot guarantee that Play Protect will stop warning. Only a fresh d
 ## Build
 
 GitHub → Actions → **Android CI (build + verify)** → **Run workflow**:
-1. Select branch `integration/android-source-bootstrap`.
-2. Keep release type at `preview`.
+1. Select branch `main`.
+2. Keep release type at `preview` (this builds an unsigned debug APK; it does not require release-signing secrets).
 3. Set `build_profile` to `base`.
 4. Run the workflow and wait for all required jobs to finish.
 5. Download artifact `dsh-harness-android-base-debug`.
