@@ -1,12 +1,20 @@
 # Third-party notices
 
-This repository currently contains project documentation only. No third-party application source, runtime binary, APK, PRoot executable, Ubuntu root filesystem, or Node.js distribution has been imported or redistributed here yet.
+## Original Lina1209 project files
 
-The implementation under evaluation is maintained separately at:
+The original documentation, companion PWA code, styles, scripts and original SVG brand artwork authored in this repository are licensed under the MIT License in [LICENSE](LICENSE), unless a file says otherwise.
 
-- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — upstream Harness project; MIT license as stated by its repository.
-- [DeepSeek Harness for Android](https://github.com/dphmoblie/deepseek-harness-android) — community Android implementation. Its repository documents multiple third-party runtime components and licenses; review its complete `LICENSE` and `THIRD_PARTY_NOTICES.md` before importing or redistributing any part of it.
+## Upstream Android and Harness components
 
-The MIT license in this repository applies only to original project files authored here. It does not replace, override, or relicense imported dependencies, binaries, assets, runtime images, or upstream source. Their original notices and corresponding-source obligations must be preserved.
+The Android APK workflow checks out and builds a pinned upstream source revision. This repository does not relicense upstream code or bundled runtime components.
 
-No APK may be published until a release-specific dependency inventory and license review are complete.
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — upstream Harness project; consult its repository license.
+- [DeepSeek Harness for Android](https://github.com/dphmoblie/deepseek-harness-android) — community Android implementation; its source and runtime components retain their own licenses.
+- Bundled runtime/toolchain components may include PRoot, Operit2, Ubuntu, Node.js and other dependencies with their own licenses and corresponding-source obligations.
+- Frontend and Android dependencies retain their respective licenses.
+
+The Android Gradle build collects license texts into the APK's legal assets and fails if required materials are missing. Release publication still requires review of the exact pinned dependency inventory and the corresponding-source obligations for the shipped runtime.
+
+## Important scope
+
+The MIT license in this repository applies only to original files authored here. It does not replace, override, or relicense imported dependencies, binaries, upstream source, runtime images, or third-party assets. Preserve their original notices and comply with their licenses.
