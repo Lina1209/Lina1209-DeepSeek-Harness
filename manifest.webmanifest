@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Lina1209 DeepSeek Harness",
+  "short_name": "Lina1209 AI",
+  "description": "Мобильная AI-мастерская Lina1209 Mirror Studio",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d22",
+  "theme_color": "#080d22",
+  "categories": ["productivity", "developer", "utilities"],
+  "icons": [
+    {"src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

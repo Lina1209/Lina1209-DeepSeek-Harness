@@ -10,6 +10,16 @@ const replacements = [
     after: "appName: 'Lina1209 Mirror Studio'",
   },
   {
+    path: 'capacitor.config.ts',
+    before: "appId: 'io.deepseekharness.mobile'",
+    after: "appId: 'com.lina1209.mirrorstudio'",
+  },
+  {
+    path: 'android/app/build.gradle',
+    before: "applicationId 'io.deepseekharness.mobile'",
+    after: "applicationId 'com.lina1209.mirrorstudio'",
+  },
+  {
     path: 'android/app/src/main/res/values/strings.xml',
     before: '<string name="app_name">DeepSeek Harness</string>',
     after: '<string name="app_name">Lina1209 Mirror Studio</string>',
@@ -32,7 +42,7 @@ for (const item of replacements) {
   process.stdout.write(`Branded: ${item.path}\n`)
 }
 
-process.stdout.write('Branding labels applied. Package ID remains upstream for this initial validation build.\n')
+process.stdout.write('Branding labels and dedicated Lina1209 application ID applied.\n')
 
 
 const launcherFiles = [

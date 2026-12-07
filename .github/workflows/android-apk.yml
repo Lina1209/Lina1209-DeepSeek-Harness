@@ -163,6 +163,12 @@ jobs:
       - name: Apply Lina1209 app branding
         run: node config/scripts/apply-branding.mjs .
 
+      - name: Configure Lina1209 signing certificate verification
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.release_type == 'stable'))
+        env:
+          DSH_CERT_SHA256: ${{ vars.DSH_CERT_SHA256 }}
+        run: python3 config/scripts/patch-signature-verifier.py scripts/verify-apk-signature.py
+
       - name: Set up Node.js 24.14.0
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:

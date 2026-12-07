@@ -96,3 +96,20 @@ integrity, audit, or licensing checks.
 
 Do not create a placeholder APK, omit the ARM64 runtime, reuse upstream
 signing secrets, or mark a build successful based only on the web bundle.
+
+
+## Lina1209 release preparation update
+
+The companion PWA is authored in the repository root and can be published through GitHub Pages. It is a project showcase and navigation shell; it is not the Android Harness runtime or an AI chat backend.
+
+The branding build script now applies the dedicated Android application ID `com.lina1209.mirrorstudio` in both Capacitor configuration and Gradle. This intentionally creates a separate Android package from the earlier upstream-ID preview, allowing the new Lina1209-signed app to be installed alongside it rather than attempting an unsafe update across different signing certificates.
+
+The stable workflow is prepared to:
+- patch the pinned upstream signature verifier to use the owner-provided `DSH_CERT_SHA256` Actions variable;
+- build using `DSH_KEYSTORE_BASE64` and `DSH_KEYSTORE_PASSWORD` Actions secrets;
+- verify the signed APK certificate and bundled runtime;
+- publish the signed APK and a SHA-256 checksum as GitHub Release `v0.4.7`.
+
+The owner must create and back up the keystore locally, configure the two secrets and the public certificate fingerprint variable, then manually dispatch the workflow on `main` with release type `stable` and profile `base`. See [SIGNING_SETUP.md](SIGNING_SETUP.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
+A GitHub Release must not be published until the signature, runtime, legal materials and real-device installation have passed verification.
