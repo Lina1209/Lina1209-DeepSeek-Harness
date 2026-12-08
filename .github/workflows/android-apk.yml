@@ -336,6 +336,13 @@ jobs:
         working-directory: android
         run: |
           set -euo pipefail
+          # GitHub Secrets can contain copied spaces/newlines; normalize Base64 before Gradle decodes it.
+          DSH_KEYSTORE_BASE64="$(printf '%s' "${DSH_KEYSTORE_BASE64}" | tr -d '[:space:]')"
+          export DSH_KEYSTORE_BASE64
+          test -n "${DSH_KEYSTORE_BASE64}"
+          printf '%s' "${DSH_KEYSTORE_BASE64}" | base64 --decode > /tmp/dsh-keystore-validation.jks
+          keytool -list -keystore /tmp/dsh-keystore-validation.jks -storepass "${DSH_KEYSTORE_PASSWORD}" -alias dsh-mobile >/dev/null
+          rm -f /tmp/dsh-keystore-validation.jks
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.release_type }}" = "stable" ]; then
             export DSH_APP_VERSION_SUFFIX=""
           else
